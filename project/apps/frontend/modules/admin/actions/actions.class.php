@@ -203,7 +203,7 @@ class adminActions extends sfActions
 
         //Vérification que le commit est bien pris en compte (au moins sur la requete courrante
         $continue = 1;
-        for ($i = 0 ; count($this->iscommited) && $continue && $i < 10 ; $i++) {
+        for ($i = 0 ; $this->iscommited && count($this->iscommited) && $continue && $i < 10 ; $i++) {
             $res = $this->querySolr($request);
             $continue = 0;
             foreach ($res->response->docs as $resultat) {
@@ -222,7 +222,7 @@ class adminActions extends sfActions
                 break;
             usleep(250000);
         }
-        if (count($this->iscommited) && $continue) {
+        if ($this->iscommited && count($this->iscommited) && $continue) {
             $this->getUser()->setFlash('admin_error', 'Les modifications effectuées ne sont pas encore visibles : l\'indexer est soit surchargé soit indisponible.');
         }
     }
